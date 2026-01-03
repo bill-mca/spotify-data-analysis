@@ -1,0 +1,22 @@
+{
+  "tracks" : [ {
+    "track" : "Example Track 1",
+    "artist" : "Example Artist",
+    "album" : "Example Album"
+  }, {
+    "track" : "Example Track 2",
+    "artist" : "Another Artist",
+    "album" : "Another Album"
+  } ],
+  "albums" : [ {
+    "album" : "Greatest Hits",
+    "artist" : "Example Band"
+  } ],
+  "shows" : [ {
+    "show" : "Example Podcast Show"
+  } ],
+  "episodes" : [ {
+    "episode" : "Episode 1: Getting Started",
+    "show" : "Example Podcast Show"
+  } ]
+}

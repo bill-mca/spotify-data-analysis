@@ -1,0 +1,33 @@
+# Personal Spotify data - don't commit your personal data!
+# Users should create these directories with their own data
+Spotify Account Data/*.json
+Spotify Extended Streaming History/*.json
+
+# EXCEPT the example files (these should be committed)
+!Spotify Account Data/*example*.json
+!Spotify Extended Streaming History/*example*.json
+
+# Analysis results - generated from your personal data
+analysis_results/
+exported_playlists/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDFs from Spotify (contain personal info)
+*.pdf

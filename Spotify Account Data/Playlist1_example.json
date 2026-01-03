@@ -1,0 +1,46 @@
+{
+  "playlists" : [ {
+    "name" : "My Favorite Rock Songs",
+    "lastModifiedDate" : "2024-08-03",
+    "collaborators" : [ ],
+    "items" : [ {
+      "track" : {
+        "trackName" : "Bohemian Rhapsody",
+        "artistName" : "Queen",
+        "albumName" : "A Night at the Opera",
+        "trackUri" : "spotify:track:example1234567890abc"
+      },
+      "episode" : null,
+      "audiobook" : null,
+      "localTrack" : null,
+      "addedDate" : "2024-07-28"
+    }, {
+      "track" : {
+        "trackName" : "Stairway to Heaven",
+        "artistName" : "Led Zeppelin",
+        "albumName" : "Led Zeppelin IV",
+        "trackUri" : "spotify:track:example0987654321def"
+      },
+      "episode" : null,
+      "audiobook" : null,
+      "localTrack" : null,
+      "addedDate" : "2024-07-28"
+    } ]
+  }, {
+    "name" : "Chill Vibes",
+    "lastModifiedDate" : "2024-12-02",
+    "collaborators" : [ ],
+    "items" : [ {
+      "track" : {
+        "trackName" : "Weightless",
+        "artistName" : "Marconi Union",
+        "albumName" : "Weightless",
+        "trackUri" : "spotify:track:exampleabcd1234efgh"
+      },
+      "episode" : null,
+      "audiobook" : null,
+      "localTrack" : null,
+      "addedDate" : "2024-12-01"
+    } ]
+  } ]
+}
