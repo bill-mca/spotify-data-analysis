@@ -2,7 +2,7 @@
 
 A comprehensive Python toolkit for analyzing your Spotify listening history, playlists, podcasts, and audiobooks. Perfect for users migrating to self-hosted music services or anyone curious about their listening habits.
 
-This package was vibe-doed with the help of Claude Sonnet on 
+This package was entirely vibe-coded by Claude Sonnet 4.5 in late December 2025. I have not thoroughly audited the code but the analysis results seemed correct so I'm releasing the scripts so that others can use them. It might be cool to convert this to javascript so that users could access a static site and then use the scripts from within their own web browser to analyse the JSONs that they requested from Spotify.
 
 ## Features
 
