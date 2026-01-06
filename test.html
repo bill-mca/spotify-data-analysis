@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Data Analyzer - Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #1DB954;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1ed760;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spotify Data Analyzer - Test Page</h1>
+    <p>This page tests the core functionality of the Spotify data analyzer with sample data.</p>
+    
+    <div class="test-section">
+        <h3>Test Data Loading</h3>
+        <button onclick="testDataExploration()">Test Data Exploration</button>
+        <button onclick="testListeningPatterns()">Test Listening Patterns</button>
+        <button onclick="testPodcastAnalysis()">Test Podcast Analysis</button>
+        <button onclick="testAudiobookAnalysis()">Test Audiobook Analysis</button>
+        <button onclick="testAllTimeRankings()">Test All-Time Rankings</button>
+        <button onclick="testPlaylistExport()">Test Playlist Export</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        // Include the main application logic
+        // (We'll use a simplified version for testing)
+        
+        // Sample data for testing
+        const sampleExtendedData = [
+            {
+                "ts": "2024-01-15T10:30:15Z",
+                "platform": "Android OS 11 API 30",
+                "ms_played": 185000,
+                "conn_country": "US",
+                "master_metadata_track_name": "Here Comes The Sun",
+                "master_metadata_album_artist_name": "The Beatles",
+                "master_metadata_album_album_name": "Abbey Road",
+                "spotify_track_uri": "spotify:track:exampleuri",
+                "reason_start": "playbtn",
+                "reason_end": "trackdone",
+                "shuffle": false,
+                "skipped": false
+            },
+            {
+                "ts": "2024-01-15T10:35:00Z",
+                "platform": "windows",
+                "ms_played": 257000,
+                "conn_country": "US",
+                "master_metadata_track_name": "Dreams",
+                "master_metadata_album_artist_name": "Fleetwood Mac",
+                "master_metadata_album_album_name": "Rumours",
+                "spotify_track_uri": "spotify:track:exampleuri2",
+                "reason_start": "trackdone",
+                "reason_end": "endplay",
+                "shuffle": false,
+                "skipped": true
+            }
+        ];
+        
+        const sampleBasicData = [
+            {
+                "endTime": "2024-01-15 10:33",
+                "artistName": "The Beatles",
+                "trackName": "Here Comes The Sun",
+                "msPlayed": 185000
+            },
+            {
+                "endTime": "2024-01-15 10:38",
+                "artistName": "Fleetwood Mac",
+                "trackName": "Dreams",
+                "msPlayed": 257000
+            }
+        ];
+        
+        const samplePodcastData = [
+            {
+                "endTime": "2024-01-15 08:30",
+                "artistName": "Podcast Host",
+                "trackName": "Episode Title",
+                "msPlayed": 1800000,
+                "podcastName": "Great Podcast Show",
+                "episodeName": "Amazing Episode"
+            }
+        ];
+        
+        const sampleAudiobookData = [
+            {
+                "endTime": "2024-01-15 20:30",
+                "artistName": "Author Name",
+                "trackName": "Chapter Title",
+                "msPlayed": 1200000,
+                "audiobookName": "Great Book Title",
+                "authorName": "Author Name",
+                "chapterName": "Chapter 1"
+            }
+        ];
+        
+        const samplePlaylistData = {
+            "playlists": [
+                {
+                    "name": "My Favorites",
+                    "lastModifiedDate": "2024-01-01",
+                    "items": [
+                        {
+                            "track": {
+                                "artistName": "The Beatles",
+                                "trackName": "Here Comes The Sun",
+                                "albumName": "Abbey Road"
+                            },
+                            "addedDate": "2023-12-01"
+                        }
+                    ]
+                }
+            ]
+        };
+        
+        // Simplified analyzer for testing
+        class TestAnalyzer {
+            constructor() {
+                this.data = {
+                    basic: {
+                        music: sampleBasicData,
+                        podcast: samplePodcastData,
+                        audiobook: sampleAudiobookData
+                    },
+                    extended: {
+                        audio: sampleExtendedData
+                    },
+                    playlists: samplePlaylistData,
+                    library: {
+                        tracks: [{id: "1", name: "Track 1"}],
+                        albums: [{id: "1", name: "Album 1"}],
+                        shows: [{id: "1", name: "Show 1"}],
+                        episodes: [{id: "1", name: "Episode 1"}]
+                    }
+                };
+            }
+            
+            calculateTotalHours(data, msField) {
+                if (!data || data.length === 0) return 0;
+                const totalMs = data.reduce((sum, entry) => sum + (entry[msField] || 0), 0);
+                return totalMs / (1000 * 60 * 60);
+            }
+            
+            async exploreData() {
+                const summary = {
+                    basic: {},
+                    extended: {},
+                    playlists: 0,
+                    library: {}
+                };
+
+                if (this.data.basic.music) {
+                    summary.basic.music = {
+                        entries: this.data.basic.music.length,
+                        totalHours: this.calculateTotalHours(this.data.basic.music, 'msPlayed')
+                    };
+                }
+
+                if (this.data.basic.podcast) {
+                    summary.basic.podcast = {
+                        entries: this.data.basic.podcast.length,
+                        totalHours: this.calculateTotalHours(this.data.basic.podcast, 'msPlayed')
+                    };
+                }
+
+                if (this.data.basic.audiobook) {
+                    summary.basic.audiobook = {
+                        entries: this.data.basic.audiobook.length,
+                        totalHours: this.calculateTotalHours(this.data.basic.audiobook, 'msPlayed')
+                    };
+                }
+
+                if (this.data.extended.audio && this.data.extended.audio.length > 0) {
+                    summary.extended.audio = {
+                        entries: this.data.extended.audio.length,
+                        totalHours: this.calculateTotalHours(this.data.extended.audio, 'ms_played')
+                    };
+                }
+
+                if (this.data.playlists && this.data.playlists.playlists) {
+                    summary.playlists = this.data.playlists.playlists.length;
+                }
+
+                if (this.data.library) {
+                    summary.library = {
+                        tracks: this.data.library.tracks ? this.data.library.tracks.length : 0,
+                        albums: this.data.library.albums ? this.data.library.albums.length : 0,
+                        shows: this.data.library.shows ? this.data.library.shows.length : 0,
+                        episodes: this.data.library.episodes ? this.data.library.episodes.length : 0
+                    };
+                }
+
+                return summary;
+            }
+            
+            async analyzeListeningPatterns() {
+                if (!this.data.extended.audio || this.data.extended.audio.length === 0) {
+                    return { message: "Extended streaming history required for listening patterns analysis" };
+                }
+
+                // Analyze by year
+                const yearlyData = {};
+                this.data.extended.audio.forEach(entry => {
+                    if (!entry.ts) return;
+                    
+                    const date = new Date(entry.ts);
+                    const year = date.getFullYear();
+                    
+                    if (!yearlyData[year]) {
+                        yearlyData[year] = { plays: 0, ms_played: 0 };
+                    }
+                    
+                    yearlyData[year].plays += 1;
+                    yearlyData[year].ms_played += entry.ms_played || 0;
+                });
+
+                // Convert ms_played to hours
+                Object.keys(yearlyData).forEach(year => {
+                    yearlyData[year].hours = (yearlyData[year].ms_played / (1000 * 60 * 60));
+                });
+
+                // Analyze by day of week
+                const dayData = Array(7).fill(0).map(() => ({ plays: 0, ms_played: 0 }));
+                const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+                this.data.extended.audio.forEach(entry => {
+                    if (!entry.ts) return;
+                    
+                    const date = new Date(entry.ts);
+                    const dayIndex = date.getDay();
+                    
+                    dayData[dayIndex].plays += 1;
+                    dayData[dayIndex].ms_played += entry.ms_played || 0;
+                });
+
+                const dayOfWeekData = {};
+                dayData.forEach((data, index) => {
+                    const dayName = dayNames[index];
+                    dayOfWeekData[dayName] = {
+                        plays: data.plays,
+                        hours: (data.ms_played / (1000 * 60 * 60))
+                    };
+                });
+
+                // Analyze by hour
+                const hourData = Array(24).fill(0);
+
+                this.data.extended.audio.forEach(entry => {
+                    if (!entry.ts) return;
+                    
+                    const date = new Date(entry.ts);
+                    const hour = date.getHours();
+                    
+                    hourData[hour] += 1;
+                });
+
+                const hourlyData = {};
+                hourData.forEach((count, hour) => {
+                    hourlyData[`${hour}:00`] = count;
+                });
+
+                // Skip behavior
+                const artistStats = new Map();
+
+                this.data.extended.audio.forEach(entry => {
+                    const artist = entry.master_metadata_album_artist_name;
+                    if (!artist) return;
+
+                    if (!artistStats.has(artist)) {
+                        artistStats.set(artist, { total: 0, skipped: 0, total_ms: 0 });
+                    }
+
+                    const stats = artistStats.get(artist);
+                    stats.total += 1;
+                    stats.total_ms += entry.ms_played || 0;
+                    if (entry.skipped) {
+                        stats.skipped += 1;
+                    }
+                });
+
+                // Convert to array and sort
+                const statsArray = Array.from(artistStats.entries())
+                    .map(([artist, stats]) => ({
+                        artist,
+                        ...stats,
+                        skipRate: stats.total > 0 ? (stats.skipped / stats.total * 100) : 0,
+                        hours: (stats.total_ms / (1000 * 60 * 60))
+                    }))
+                    .sort((a, b) => b.total - a.total);
+
+                // Return top artists with lowest skip rates (min 1 play for demo)
+                const qualified = statsArray.filter(artist => artist.total >= 1);
+                const neverSkip = qualified.filter(artist => artist.skipRate == 0)
+                    .sort((a, b) => b.total - a.total)
+                    .slice(0, 10);
+
+                const mostSkipped = qualified
+                    .sort((a, b) => b.skipRate - a.skipRate)
+                    .slice(0, 10);
+
+                return {
+                    yearly: yearlyData,
+                    dayOfWeek: dayOfWeekData,
+                    hourly: hourlyData,
+                    skipBehavior: {
+                        neverSkip,
+                        mostSkipped
+                    }
+                };
+            }
+            
+            async analyzePodcasts() {
+                if (!this.data.basic.podcast || this.data.basic.podcast.length === 0) {
+                    return { message: "No podcast data available" };
+                }
+
+                const data = this.data.basic.podcast;
+                
+                // Overview
+                const totalEntries = data.length;
+                const totalHours = this.calculateTotalHours(data, 'msPlayed');
+                
+                // Unique shows
+                const shows = new Set(data.map(entry => entry.podcastName).filter(name => name));
+                
+                // Top podcasts by listening time
+                const podcastStats = new Map();
+                data.forEach(entry => {
+                    const podcast = entry.podcastName;
+                    if (!podcast) return;
+                    
+                    if (!podcastStats.has(podcast)) {
+                        podcastStats.set(podcast, { episodes: 0, ms_played: 0 });
+                    }
+                    
+                    const stats = podcastStats.get(podcast);
+                    stats.episodes += 1;
+                    stats.ms_played += entry.msPlayed || 0;
+                });
+
+                // Convert to array and sort by time
+                const sortedPodcasts = Array.from(podcastStats.entries())
+                    .map(([podcast, stats]) => ({
+                        podcast,
+                        episodes: stats.episodes,
+                        hours: (stats.ms_played / (1000 * 60 * 60))
+                    }))
+                    .sort((a, b) => b.hours - a.hours)
+                    .slice(0, 20);
+
+                return {
+                    totalEpisodes: totalEntries,
+                    totalHours,
+                    uniquePodcasts: shows.size,
+                    topPodcasts: sortedPodcasts
+                };
+            }
+            
+            async analyzeAudiobooks() {
+                if (!this.data.basic.audiobook || this.data.basic.audiobook.length === 0) {
+                    return { message: "No audiobook data available" };
+                }
+
+                const data = this.data.basic.audiobook;
+                
+                // Overview
+                const totalEntries = data.length;
+                const totalHours = this.calculateTotalHours(data, 'msPlayed');
+                
+                // Unique books and authors
+                const books = new Set(data.map(entry => entry.audiobookName).filter(name => name));
+                const authors = new Set(data.map(entry => entry.authorName).filter(name => name));
+                
+                // Top audiobooks by listening time
+                const audiobookStats = new Map();
+                data.forEach(entry => {
+                    const book = entry.audiobookName;
+                    const author = entry.authorName;
+                    if (!book) return;
+                    
+                    if (!audiobookStats.has(book)) {
+                        audiobookStats.set(book, { 
+                            chapters: 0, 
+                            ms_played: 0, 
+                            author: author || 'Unknown' 
+                        });
+                    }
+                    
+                    const stats = audiobookStats.get(book);
+                    stats.chapters += 1;
+                    stats.ms_played += entry.msPlayed || 0;
+                });
+
+                // Convert to array and sort by time
+                const sortedAudiobooks = Array.from(audiobookStats.entries())
+                    .map(([book, stats]) => ({
+                        audiobook: book,
+                        author: stats.author,
+                        chapters: stats.chapters,
+                        hours: (stats.ms_played / (1000 * 60 * 60))
+                    }))
+                    .sort((a, b) => b.hours - a.hours)
+                    .slice(0, 20);
+
+                return {
+                    totalChapters: totalEntries,
+                    totalHours,
+                    uniqueAudiobooks: books.size,
+                    uniqueAuthors: authors.size,
+                    topAudiobooks: sortedAudiobooks
+                };
+            }
+            
+            async generateAllTimeRankings() {
+                if (!this.data.extended.audio || this.data.extended.audio.length === 0) {
+                    return { message: "Extended streaming history required for all-time rankings" };
+                }
+
+                const data = this.data.extended.audio;
+                
+                // Top artists by plays and time
+                const artistStats = new Map();
+                data.forEach(entry => {
+                    const artist = entry.master_metadata_album_artist_name;
+                    const track = entry.master_metadata_track_name;
+                    const album = entry.master_metadata_album_album_name;
+
+                    if (!artist) return;
+
+                    if (!artistStats.has(artist)) {
+                        artistStats.set(artist, { plays: 0, ms_played: 0, tracks: new Set(), albums: new Set() });
+                    }
+
+                    const stats = artistStats.get(artist);
+                    stats.plays += 1;
+                    stats.ms_played += entry.ms_played || 0;
+
+                    if (track) stats.tracks.add(track);
+                    if (album) stats.albums.add(album);
+                });
+
+                // Convert to array and sort
+                const sortedArtists = Array.from(artistStats.entries())
+                    .map(([artist, stats]) => ({
+                        artist,
+                        plays: stats.plays,
+                        hours: (stats.ms_played / (1000 * 60 * 60)),
+                        uniqueTracks: stats.tracks.size,
+                        uniqueAlbums: stats.albums.size
+                    }))
+                    .sort((a, b) => b.plays - a.plays);
+
+                // Top tracks
+                const trackStats = new Map();
+                data.forEach(entry => {
+                    const artist = entry.master_metadata_album_artist_name;
+                    const track = entry.master_metadata_track_name;
+
+                    if (!artist || !track) return;
+
+                    const key = `${artist} - ${track}`;
+                    if (!trackStats.has(key)) {
+                        trackStats.set(key, { plays: 0, ms_played: 0 });
+                    }
+
+                    const stats = trackStats.get(key);
+                    stats.plays += 1;
+                    stats.ms_played += entry.ms_played || 0;
+                });
+
+                const sortedTracks = Array.from(trackStats.entries())
+                    .map(([track, stats]) => ({
+                        track,
+                        plays: stats.plays,
+                        hours: (stats.ms_played / (1000 * 60 * 60))
+                    }))
+                    .sort((a, b) => b.plays - a.plays)
+                    .slice(0, 100);
+
+                // Top albums
+                const albumStats = new Map();
+                data.forEach(entry => {
+                    const artist = entry.master_metadata_album_artist_name;
+                    const album = entry.master_metadata_album_album_name;
+                    const track = entry.master_metadata_track_name;
+
+                    if (!artist || !album) return;
+
+                    const key = `${artist} - ${album}`;
+                    if (!albumStats.has(key)) {
+                        albumStats.set(key, { plays: 0, ms_played: 0, tracks: new Set() });
+                    }
+
+                    const stats = albumStats.get(key);
+                    stats.plays += 1;
+                    stats.ms_played += entry.ms_played || 0;
+                    if (track) stats.tracks.add(track);
+                });
+
+                const sortedAlbums = Array.from(albumStats.entries())
+                    .map(([album, stats]) => ({
+                        album,
+                        plays: stats.plays,
+                        hours: (stats.ms_played / (1000 * 60 * 60)),
+                        uniqueTracks: stats.tracks.size
+                    }))
+                    .sort((a, b) => b.plays - a.plays)
+                    .slice(0, 50);
+
+                return {
+                    topArtists: sortedArtists.slice(0, 50),
+                    topTracks: sortedTracks,
+                    topAlbums: sortedAlbums
+                };
+            }
+            
+            async exportPlaylists() {
+                if (!this.data.playlists || !this.data.playlists.playlists) {
+                    return { message: "No playlist data available" };
+                }
+
+                const playlists = this.data.playlists.playlists;
+                const playlistInfo = playlists.map(playlist => ({
+                    name: playlist.name || 'Unknown',
+                    lastModified: playlist.lastModifiedDate || 'Unknown',
+                    itemCount: playlist.items ? playlist.items.length : 0
+                }));
+
+                return {
+                    totalPlaylists: playlists.length,
+                    totalTracks: playlists.reduce((sum, pl) => sum + (pl.items ? pl.items.length : 0), 0),
+                    playlists: playlistInfo
+                };
+            }
+        }
+
+        // Test functions
+        async function testDataExploration() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.exploreData();
+            displayResults('Data Exploration Results:', results);
+        }
+
+        async function testListeningPatterns() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.analyzeListeningPatterns();
+            displayResults('Listening Patterns Analysis:', results);
+        }
+
+        async function testPodcastAnalysis() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.analyzePodcasts();
+            displayResults('Podcast Analysis:', results);
+        }
+
+        async function testAudiobookAnalysis() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.analyzeAudiobooks();
+            displayResults('Audiobook Analysis:', results);
+        }
+
+        async function testAllTimeRankings() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.generateAllTimeRankings();
+            displayResults('All-Time Rankings:', results);
+        }
+
+        async function testPlaylistExport() {
+            const analyzer = new TestAnalyzer();
+            const results = await analyzer.exportPlaylists();
+            displayResults('Playlist Export:', results);
+        }
+
+        function displayResults(title, data) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `<h3>${title}</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+    </script>
+</body>
+</html>
